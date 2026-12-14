@@ -1,0 +1,317 @@
+<!doctype html><html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#7b5cf0">
+<style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style></head><body>
+<script>window.claude={use:async n=>n==='downloads'?{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}}:null};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+<title>حضور و غیاب کلاس</title>
+<meta name="claude:search" content="Persian classroom attendance motion graphic maker. Enter student names, mark each present or absent, play a pastel pink and lavender animation, upload your own font and save it as a video or picture. حضور و غیاب، لیست حاضرین.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap">
+<style>
+/* layout: poster preview beside name entry; stacks on phone */
+:root{--bg:#fff6fa;--card:#fff;--fg:#4b2a5e;--mut:#8b6f9c;--line:#ecd6ea;--pink:#e8679f;--lav:#8e6cc9;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22162b;--card:#2e1f3a;--fg:#f8e9f6;--mut:#c2a8cf;--line:#4a3459;--pink:#d9588f;--lav:#9a7bd4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#22162b;--card:#2e1f3a;--fg:#f8e9f6;--mut:#c2a8cf;--line:#4a3459;--pink:#d9588f;--lav:#9a7bd4;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.7}
+main{direction:rtl;display:flex;flex-wrap:wrap;gap:20px;max-width:1100px;margin:auto;padding-block:20px;padding-left:16px;padding-right:16px;align-items:flex-start}
+section{flex:1 1 340px;min-width:0}
+h1{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;margin:0 0 8px;font-size:28px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+textarea,input[type=text]{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:5px 14px}
+button.main{background:var(--pink);border-color:var(--pink);color:var(--on);font-weight:700}
+button[aria-pressed=true].p{background:var(--lav);border-color:var(--lav);color:var(--on)}
+button[aria-pressed=true].a{background:var(--pink);border-color:var(--pink);color:var(--on)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.st{display:flex;gap:6px;margin-top:8px;align-items:center}
+.st input{flex:1;min-width:0}
+.st button{padding:4px 10px;flex:none}
+#msg{color:var(--pink);font-weight:700;min-height:1.7em;margin:6px 0 0}
+small{color:var(--mut)}
+@media (min-width:760px){section+section{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}}
+canvas{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 8px 28px #8e6cc933}
+/* puffy clay look for the entry panel */
+body{background:linear-gradient(180deg,#a8e6ff,#ffd6ef 45%,#d9ccff) fixed;--fg:#33245e}
+h1{color:#fff;-webkit-text-stroke:6px #d9488a;paint-order:stroke fill;text-shadow:0 5px 0 #8a2457;font-size:36px;text-align:center}
+.box{background:#fffdf6;color:#33245e;border:3px solid #fff;border-radius:26px;box-shadow:0 8px 0 #d99a35,0 14px 22px #33245e33;margin-bottom:22px}
+.box small{color:#6b568c}
+textarea,input[type=text]{background:#fff;color:#33245e;border:3px solid #cbb8f5;border-radius:16px;box-shadow:inset 0 3px 6px #33245e22}
+button{border:2px solid #ffffffaa;border-radius:18px;font-weight:700;color:#33245e;background:linear-gradient(#fff,#e6e9ff);box-shadow:inset 0 3px 3px #fff,0 5px 0 #a9aee0,0 8px 10px #33245e33;transform:translateY(0);transition:transform .08s,box-shadow .08s;margin-bottom:5px}
+button:active{transform:translateY(4px);box-shadow:inset 0 3px 3px #ffffff88,0 1px 0 #a9aee0}
+button.main{background:linear-gradient(#ff9ccb,#ea4a9b);border-color:#ffffff88;color:#fff;box-shadow:inset 0 3px 3px #ffffff77,0 5px 0 #a82a6b,0 8px 10px #33245e33}
+#list{counter-reset:kid}
+.st{counter-increment:kid;--a:#ff7b7b;--b:#e8354f;--d:#a81f36;background:linear-gradient(var(--a),var(--b));border-radius:22px;padding:8px 8px 6px;margin-top:12px;box-shadow:inset 0 4px 4px #ffffff77,0 6px 0 var(--d),0 10px 12px #33245e33}
+.st:nth-child(6n+2){--a:#ffb054;--b:#f57c1f;--d:#b4540a}
+.st:nth-child(6n+3){--a:#6fdc6a;--b:#2fac3f;--d:#1d742a}
+.st:nth-child(6n+4){--a:#55d3f5;--b:#149fd0;--d:#0b6d91}
+.st:nth-child(6n+5){--a:#b592ff;--b:#7c52e0;--d:#54319f}
+.st:nth-child(6n){--a:#ff8fc8;--b:#ea4a9b;--d:#a82a6b}
+.st::before{content:counter(kid,persian);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#fff,#fff0c8);color:var(--d);font-weight:700;box-shadow:0 3px 0 #d9b978;margin-bottom:3px}
+.st input{font-weight:700;border-color:#fff;margin-bottom:3px}
+.st button{padding:4px 9px}
+button.p[aria-pressed=true]{background:linear-gradient(#8cf07f,#1f9e38);color:#fff;border-color:#fff;box-shadow:inset 0 3px 3px #ffffff77,0 2px 0 #11631f;transform:translateY(3px)}
+button.a[aria-pressed=true]{background:linear-gradient(#ff8a8a,#d61f3d);color:#fff;border-color:#fff;box-shadow:inset 0 3px 3px #ffffff77,0 2px 0 #8d0f26;transform:translateY(3px)}
+button[aria-pressed=true]::before{content:"✓ "}
+#msg,#out{color:#b01e63}
+@media (max-width:480px){.st{flex-wrap:wrap;justify-content:flex-end}.st input{flex:1 1 calc(100% - 44px)}}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<main>
+<section>
+<h1>حضور و غیاب کلاس</h1>
+<div class="box">
+<label for="bulk"><b>۱. نام دانش‌آموزان</b> <small>(هر نام در یک خط)</small></label>
+<textarea id="bulk" rows="4"></textarea>
+<div class="bar"><button id="add" class="main">افزودن نام‌ها</button></div>
+</div>
+<div class="box">
+<b>۲. حاضر یا غایب</b>
+<div id="count"></div>
+<div id="list"></div>
+<p id="msg" role="status"></p>
+<div class="bar"><button id="rest">بقیه حاضرند</button><button id="reset">پاک کردن وضعیت‌ها</button><button id="clear">حذف همه</button></div>
+</div>
+<div class="box">
+<label for="font"><b>فونت دلخواه</b> <small>(ttf, otf, woff, woff2)</small></label><br>
+<input id="font" type="file" accept=".ttf,.otf,.woff,.woff2">
+<div><small id="fontName">فونت فعلی: پیش‌فرض</small></div>
+<label for="date"><b>تاریخ</b> <small>(خالی بماند، تاریخ امروز ثبت می‌شود)</small></label><input id="date" type="text">
+<label><input id="sound" type="checkbox" checked> <b>پخش آهنگ</b></label><br>
+<label for="title"><b>عنوان اول</b></label><input id="title" type="text" value="کلاس اول">
+</div>
+</section>
+<section>
+<canvas id="cv" width="1080" height="2012" aria-label="پیش‌نمایش موشن گرافیک"></canvas>
+<div class="bar">
+<button id="play" class="main">پخش انیمیشن</button>
+<button id="draw1">قرعه‌کشی</button>
+<button id="full">تمام صفحه</button>
+<button id="video" hidden>ذخیره ویدیو</button>
+<button id="png" hidden>ذخیره تصویر</button>
+</div>
+<p id="out" role="status"></p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), cv=$('cv'), g=cv.getContext('2d');
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const MAX={p:34,a:10}, INTRO=7.5;
+let students=[], custom=null, raf=0, winner=null;
+try{const s=JSON.parse(localStorage.getItem('att2')||'{}');if(s.students)students=s.students;if(s.title)$('title').value=s.title;winner=s.winner||null}catch(e){}
+const save=()=>{try{localStorage.setItem('att2',JSON.stringify({students,winner,title:$('title').value}))}catch(e){}};
+const n=s=>students.filter(x=>x.s===s).length;
+
+function render(){
+  const L=$('list');L.textContent='';
+  students.forEach((st,i)=>{
+    const row=document.createElement('div');row.className='st';
+    const inp=document.createElement('input');inp.type='text';inp.id='n'+i;inp.value=st.name;inp.setAttribute('aria-label','نام');
+    inp.oninput=()=>{st.name=inp.value;save();still()};
+    row.append(inp);
+    [['p','حاضر'],['a','غایب']].forEach(([k,t])=>{
+      const b=document.createElement('button');b.className=k;b.textContent=t;b.setAttribute('aria-pressed',st.s===k);
+      b.onclick=()=>{if(st.s!==k&&n(k)>=MAX[k]){msg(`لیست ${t}ها پر است (${fa(MAX[k])} جا).`);return}st.s=st.s===k?'':k;update()};
+      row.append(b);
+    });
+    const d=document.createElement('button');d.textContent='✕';d.setAttribute('aria-label','حذف');d.onclick=()=>{students.splice(i,1);update()};
+    row.append(d);L.append(row);
+  });
+  $('count').textContent=students.length?`حاضر: ${fa(n('p'))} از ${fa(MAX.p)} · غایب: ${fa(n('a'))} از ${fa(MAX.a)} · بدون وضعیت: ${fa(n(''))}`:'هنوز نامی وارد نشده است.';
+}
+const msg=t=>$('msg').textContent=t||'';
+function update(){msg('');save();render();still()}
+$('add').onclick=()=>{const names=$('bulk').value.split('\n').map(x=>x.trim()).filter(Boolean);names.forEach(name=>students.push({name,s:''}));$('bulk').value='';update()};
+$('rest').onclick=()=>{let left=0;students.forEach(s=>{if(!s.s){if(n('p')<MAX.p)s.s='p';else left++}});update();if(left)msg(`${fa(left)} نفر در لیست حاضرین جا نشدند.`)};
+$('reset').onclick=()=>{students.forEach(s=>s.s='');update()};
+let armed=0;
+$('clear').onclick=e=>{if(!armed){e.target.textContent='برای حذف دوباره بزنید';armed=setTimeout(()=>{e.target.textContent='حذف همه';armed=0},3000);return}clearTimeout(armed);armed=0;e.target.textContent='حذف همه';students=[];update()};
+$('title').oninput=()=>{save();still()};
+$('date').oninput=()=>still();
+
+const head=()=>custom?`"${custom}"`:'Lalezar, Vazirmatn, Tahoma';
+const body=()=>custom?`"${custom}"`:'Vazirmatn, Tahoma';
+const clamp=x=>Math.max(0,Math.min(1,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const COL=[['#ff7b7b','#e8354f','#a81f36'],['#ffb054','#f57c1f','#b4540a'],['#6fdc6a','#2fac3f','#1d742a'],['#55d3f5','#149fd0','#0b6d91'],['#b592ff','#7c52e0','#54319f'],['#ff8fc8','#ea4a9b','#a82a6b']];
+const GOLD=['#ffe985','#ffbe1f','#b97c00'];
+const today=()=>{const p={};new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'Asia/Tehran'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return `${p.weekday} ${p.day} ${p.month} ${p.year}`};
+const dateText=()=>$('date').value.trim()||today();
+const present=()=>students.filter(s=>s.s==='p');
+const winIndex=()=>winner&&winner.date===dateText()?present().findIndex(s=>s.name===winner.name&&s.name.trim()):-1;
+const total=()=>16;
+function path(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function box(x,y,w,h,r,c,depth){
+  g.save();g.shadowColor='#1a2a5a55';g.shadowBlur=depth*2;g.shadowOffsetY=depth*1.4;path(x,y+depth,w,h,r);g.fillStyle=c[2];g.fill();g.restore();
+  const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);path(x,y,w,h,r);g.fillStyle=gr;g.fill();
+  path(x+Math.min(r,h/2)*.5,y+3,w-Math.min(r,h/2),h*.3,h*.15);g.fillStyle='#ffffff55';g.fill();
+}
+function text(s,x,y,size,color,font,maxW,weight,depth){
+  g.direction='rtl';g.textAlign='center';g.textBaseline='middle';
+  const set=()=>g.font=`${weight||700} ${size}px ${font}`;set();
+  while(maxW&&size>16&&g.measureText(s).width>maxW){size-=2;set()}
+  if(depth){g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=size*.16;g.fillStyle=depth;for(let i=Math.ceil(size*.08);i>0;i--)g.fillText(s,x,y+i);g.strokeText(s,x,y)}
+  g.fillStyle=color;g.fillText(s,x,y);
+}
+function star(x,y,r,rot,c){c=c||GOLD;g.save();g.translate(x,y);g.rotate(rot||0);
+  const p=()=>{g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.5:r;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.closePath()};
+  g.lineJoin='round';g.lineWidth=r*.28;g.translate(0,r*.16);p();g.fillStyle=g.strokeStyle=c[2];g.stroke();g.fill();g.translate(0,-r*.16);
+  const gr=g.createLinearGradient(0,-r,0,r);gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);p();g.fillStyle=g.strokeStyle=gr;g.stroke();g.fill();g.restore()}
+function balloon(x,y,r,c){const gr=g.createRadialGradient(x-r*.35,y-r*.45,r*.1,x,y,r*1.2);gr.addColorStop(0,'#fff');gr.addColorStop(.3,c[0]);gr.addColorStop(1,c[2]);
+  g.strokeStyle='#ffffffcc';g.lineWidth=2;g.beginPath();g.moveTo(x,y+r);g.quadraticCurveTo(x+14,y+r*1.7,x-4,y+r*2.5);g.stroke();
+  g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r*.85,r,0,0,7);g.fill()}
+// hand-rolled dough shapes: slightly uneven edge, soft bulge, thick side
+function blob(x,y,w,h,r,seed){const j=i=>Math.sin(seed*7.3+i*2.9)*1.8;
+  g.beginPath();g.moveTo(x+r,y+j(1));g.quadraticCurveTo(x+w*.5,y-2+j(2),x+w-r,y+j(3));g.quadraticCurveTo(x+w+j(4),y+j(5),x+w+j(4),y+h/2);
+  g.quadraticCurveTo(x+w+j(6),y+h,x+w-r,y+h+j(7));g.quadraticCurveTo(x+w*.5,y+h+3+j(8),x+r,y+h+j(9));g.quadraticCurveTo(x+j(10),y+h,x+j(10),y+h/2);g.quadraticCurveTo(x+j(11),y,x+r,y+j(1));g.closePath()}
+function dough(x,y,w,h,r,c,seed){
+  g.save();g.shadowColor='#2a1a5a55';g.shadowBlur=7;g.shadowOffsetY=5;blob(x,y+4,w,h,r,seed);g.fillStyle=c[2];g.fill();g.restore();
+  const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,c[0]);gr.addColorStop(.75,c[1]);gr.addColorStop(1,c[2]);blob(x,y,w,h,r,seed);g.fillStyle=gr;g.fill();
+  g.save();g.clip();g.filter='blur(4px)';g.fillStyle='#ffffff77';g.beginPath();g.ellipse(x+w*.42,y+7,w*.38,6,0,0,7);g.fill();g.restore();
+}
+function clayText(s,x,y,size,dark,maxW){
+  g.direction='rtl';g.textAlign='center';g.textBaseline='middle';
+  const set=()=>g.font=`700 ${size}px ${body()}`;set();while(size>16&&g.measureText(s).width>maxW){size--;set()}
+  g.lineJoin=g.lineCap='round';g.strokeStyle=g.fillStyle=dark;g.lineWidth=size*.2;
+  for(let i=4;i>0;i--){g.strokeText(s,x,y+i);g.fillText(s,x,y+i)}g.strokeText(s,x,y);
+  const gr=g.createLinearGradient(0,y-size/2,0,y+size/2);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#ffedb8');g.fillStyle=gr;g.fillText(s,x,y);
+}
+function slot(x,y,w,h,num,name,c,t,from,gold){
+  const k=ease(t);if(k<=0)return;g.save();g.globalAlpha=k;g.translate((1-k)*from,0);
+  dough(x,y,w,h-2,18,gold?GOLD:name?c:['#ffffff','#eef0ff','#b9bfe8'],num);
+  dough(x+w-58,y+3,52,h-9,22,['#ffffff','#fff3d6','#d9b978'],num+40);text(fa(num),x+w-32,y+h/2,30,c[2],body());
+  if(name)clayText(name,x+(w-58)/2,y+h/2,42,gold?'#8a4b00':c[2],w-(gold?118:82));
+  if(gold)star(x+24,y+h/2-2,15,0,COL[0]);
+  g.restore();
+}
+function card(x,y,w,h,num,name,c,t,from){
+  const k=ease(t);if(k<=0)return;g.save();g.globalAlpha=k;g.translate((1-k)*from,0);
+  dough(x,y,w,h,22,name?c:['#ffffff','#eef0ff','#b9bfe8'],num+80);
+  dough(x+w-28,y-10,34,32,16,['#ffffff','#fff3d6','#d9b978'],num);text(fa(num),x+w-11,y+7,21,c[2],body());
+  if(name){const p=name.split(/\s+/),m=Math.ceil(p.length/2);
+    const lines=p.length>1&&name.length>9?[p.slice(0,m).join(' '),p.slice(m).join(' ')]:[name];
+    lines.forEach((l,i)=>clayText(l,x+w/2,y+h/2+1+(i-(lines.length-1)/2)*40,36,c[2],w-20));}
+  g.restore();
+}
+function bloom(x,y,r,c,rot){g.save();g.translate(x,y);g.rotate(rot);
+  g.fillStyle='#35a853';[0.6,3.5].forEach(a=>{g.save();g.rotate(a);g.beginPath();g.ellipse(r*1.15,0,r*.62,r*.28,0,0,7);g.fill();g.restore()});
+  g.shadowColor='#1a2a5a44';g.shadowBlur=8;g.shadowOffsetY=5;
+  [[1,c[1],0],[.68,c[0],.52]].forEach(([k,col,off])=>{g.fillStyle=col;for(let i=0;i<6;i++){const a=off+i*Math.PI/3;g.beginPath();g.ellipse(Math.cos(a)*r*.6*k,Math.sin(a)*r*.6*k,r*.52*k,r*.38*k,a,0,7);g.fill()}g.shadowColor='transparent'});
+  const gr=g.createRadialGradient(-r*.1,-r*.1,1,0,0,r*.32);gr.addColorStop(0,'#fff6b0');gr.addColorStop(1,'#f5a300');g.fillStyle=gr;g.beginPath();g.arc(0,0,r*.3,0,7);g.fill();g.restore()}
+function flowers(t,list){list.forEach(([x,y,r,c],i)=>{const k=back((t-.3-i*.06)/.7);if(k>0)bloom(x,y+Math.sin(t*1.7+i)*4,r*k,COL[c],Math.sin(t+i)*.18)})}
+// original tune, four 4-second phrases
+const TUNE=['E5 G5 A5 G5 E5 D5 C5 -','D5 F5 G5 F5 D5 E5 G5 -','C5 E5 G5 C6 B5 A5 G5 -','A5 G5 F5 E5 D5 B4 C5 -'];
+const BASS=['C3 G3 C3 G3','D3 A3 G3 D3','C3 G3 E3 G3','F3 C3 G3 C3'];
+const hz=n=>440*Math.pow(2,({C:-9,D:-7,E:-5,F:-4,G:-2,A:0,B:2}[n[0]]+(+n[1]-4)*12)/12);
+function tone(ac,out,f,at,len,vol,type){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(vol,at+.015);v.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(v).connect(out);o.start(at);o.stop(at+len+.05)}
+function music(ac,out,at,from,winAt){
+  const put=(n,s,len,vol,type)=>{if(s>=from)tone(ac,out,hz(n),at+s-from,len,vol,type)};
+  TUNE.forEach((p,i)=>p.split(' ').forEach((n,j)=>{if(n!=='-'){put(n,i*4+j*.5,j===6?.9:.45,.18,'triangle');put(n[0]+(+n[1]+1),i*4+j*.5,.25,.035,'sine')}}));
+  BASS.forEach((p,i)=>p.split(' ').forEach((n,j)=>put(n,i*4+j,.6,.16,'sine')));
+  if(winAt)['C5','E5','G5','C6','G5','C6'].forEach((n,i)=>put(n,winAt+i*.14,i===5?1.2:.3,.2,'square'));
+}
+let ac=null,master=null;
+function startMusic(from){
+  stopMusic();if(!$('sound').checked)return;
+  try{ac=ac||new AudioContext();ac.resume();master=ac.createGain();master.connect(ac.destination);music(ac,master,ac.currentTime+.05,from,winIndex()<0?0:INTRO+4)}catch(e){}
+}
+function stopMusic(){if(master){master.disconnect();master=null}}
+function draw(t){
+  const P=present(),A=students.filter(s=>s.s==='a'),W=winIndex(),shown=W>=0&&t>=INTRO+4;
+  g.globalAlpha=1;const bg=g.createLinearGradient(0,0,0,2012);bg.addColorStop(0,'#4fc3ff');bg.addColorStop(.35,'#a8e6ff');bg.addColorStop(.7,'#ffd6ef');bg.addColorStop(1,'#c9b6ff');g.fillStyle=bg;g.fillRect(0,0,1080,2012);
+  g.save();g.translate(540,430);g.rotate(t*.05);g.fillStyle='#ffffff22';for(let i=0;i<14;i++){g.rotate(Math.PI/7);g.beginPath();g.moveTo(0,0);g.lineTo(1300,-110);g.lineTo(1300,110);g.fill()}g.restore();
+  for(let i=0;i<46;i++){g.save();g.translate((i*233+31)%1080,(i*397+t*(30+i%5*9))%2012);g.rotate(t*2+i);g.fillStyle=COL[i%6][0];g.fillRect(-7,-4,14,8);g.restore()}
+  // title, one colour per word, right to left
+  const a=back(t/.8);g.save();g.translate(0,(1-a)*-340);
+  box(215,30,650,152,60,['#fff6cf','#ffd873','#c98a1b'],12);
+  const words=$('title').value.trim().split(/\s+/);let size=108;g.direction='rtl';
+  const width=()=>{g.font=`700 ${size}px ${head()}`;return words.reduce((s,w)=>s+g.measureText(w).width,0)+(words.length-1)*size*.28};
+  while(width()>560&&size>30)size-=2;
+  let x=540+width()/2;words.forEach((w,i)=>{g.font=`700 ${size}px ${head()}`;const m=g.measureText(w).width,c=COL[[0,3,4,2][i%4]];text(w,x-m/2,104,size,c[1],head(),0,700,c[2]);x-=m+size*.28});
+  g.restore();
+  [[150,100,52,0],[930,100,52,3]].forEach(([x,y,c,i])=>{const k=back((t-.4)/.6);if(k>0)balloon(x,y+Math.sin(t*2+i)*8,c*k,COL[i?5:0])});
+  flowers(t,[[60,222,42,5],[1020,222,42,4],[108,305,28,1],[972,305,28,2],[70,400,34,0],[1010,400,34,5],[200,412,22,3],[880,412,22,1]]);
+  const b=back((t-.45)/.7);if(b>0){g.save();g.translate(540,236);g.scale(b,b);
+    box(-370,-36,740,72,36,COL[5],8);text('دنیای شیرین کلاس اول',0,3,48,'#fff',head(),640);star(-325,0,20);star(325,0,20);g.restore()}
+  const h=back((t-.6)/.7);if(h>0){g.save();g.translate(540,326);g.scale(h,h);
+    box(-310,-34,620,68,34,COL[4],8);text('لیست حاضرین کلاس',0,3,42,'#fff',head(),560);g.restore()}
+  const e=back((t-.7)/.7);if(e>0){g.save();g.translate(540,404);g.scale(e,e);box(-350,-31,700,66,33,['#ffffff','#fff1b8','#d99a12'],8);text('تاریخ: '+dateText(),0,2,43,'#111136',body(),650,700,'#8f94bd');g.restore()}
+  g.save();g.translate(0,74);
+  // present: 1-17 right, 18-34 left
+  const c=ease((t-.8)/.6);g.save();g.globalAlpha=c;g.translate(0,(1-c)*80);box(14,378,1052,1076,36,['#fffdf4','#fff0cf','#d99a35'],10);g.restore();
+  for(let i=0;i<34;i++){const right=i<17;
+    slot(right?545:23,390+(i%17)*62,512,55,i+1,P[i]?.name,COL[i%6],(t-1.1-i*.055)/.45,right?260:-260,shown&&i===W)}
+  g.translate(0,312);
+  // absent
+  const d=back((t-3.4)/.8);if(t>3.4){g.save();g.translate(0,(1-d)*520);
+    box(36,1182,1008,262,36,['#f3ecff','#dccbff','#8a64d6'],9);box(370,1156,340,52,26,COL[4],6);text('لیست غایبین',540,1184,36,'#fff',head(),300);g.restore()}
+  for(let i=0;i<10;i++){const col=i%5;card(829-col*193,1222+Math.floor(i/5)*110,184,98,i+1,A[i]?.name,COL[0],(t-3.9-i*.09)/.5,col<3?180:-180)}
+  // winner plate
+  const f=back((t-(W<0?5:INTRO+4))/.7);if(f>0){g.save();g.translate(540,1531);g.scale(f,f);
+    box(-504,-63,1008,120,44,GOLD,11);star(-445,-3,40,Math.sin(t*3)*.2,COL[0]);star(445,-3,40,-Math.sin(t*3)*.2,COL[0]);
+    text('برندهٔ قرعه‌کشی',0,-34,32,'#7a3d00',head(),700);
+    text(W<0?'هنوز قرعه‌کشی نشده است':P[W].name,0,19,W<0?36:66,'#c81e5b',head(),760,700,W<0?null:'#8d5a00');g.restore()}
+  g.restore();
+  // raffle overlay
+  g.save();g.translate(0,74);
+  if(W>=0&&t>INTRO&&t<INTRO+5.6){
+    const u=t-INTRO,end=u>=4,i=end?W:Math.floor(ease(u/4)*(P.length*2+W))%P.length;
+    g.save();g.globalAlpha=1-clamp((u-5.2)/.4);g.fillStyle='#1d1650bb';g.fillRect(0,-80,1080,2200);
+    box(100,560,880,440,70,['#fffdf4','#ffe9a8','#c98a1b'],18);
+    text(end?'برندهٔ قرعه‌کشی':'قرعه‌کشی…',540,660,66,COL[4][1],head(),760,700,COL[4][2]);
+    box(150,745,780,150,75,end?COL[5]:COL[3],10);text(P[i].name,540,822,90,'#fff',head(),710);
+    if(end)for(let j=0;j<60;j++){const an=j*2.4,q=(u-4)*(260+j%7*70);star(540+Math.cos(an)*q,790+Math.sin(an)*q+(u-4)*(u-4)*220,10+j%4*5,u*4+j,COL[j%6])}
+    [[140,575],[940,575],[140,985],[940,985]].forEach(([x,y],j)=>star(x,y,46,u*(j%2?2:-2)));
+    g.restore()}
+  g.restore();
+}
+const still=()=>{if(!raf)draw(total())};
+function play(done,from){
+  cancelAnimationFrame(raf);startMusic(from||0);const t0=performance.now()-(from||0)*1000,end=total();
+  const step=now=>{const t=(now-t0)/1000;draw(Math.min(t,end));if(t<end)raf=requestAnimationFrame(step);else{raf=0;done&&done()}};
+  raf=requestAnimationFrame(step);
+}
+$('play').onclick=()=>play();
+$('draw1').onclick=()=>{
+  const P=present().filter(x=>x.name.trim());
+  if(!P.length){$('out').textContent='برای قرعه‌کشی حداقل یک دانش‌آموز حاضر لازم است.';return}
+  winner={name:P[Math.floor(Math.random()*P.length)].name,date:dateText()};save();$('out').textContent='';
+  $('draw1').dispatchEvent(new Event('drawn'));
+  play(()=>$('out').textContent='برنده: '+winner.name,INTRO);
+};
+$('full').onclick=()=>{cv.style.objectFit='contain';cv.requestFullscreen?.().then(()=>play()).catch(()=>$('out').textContent='تمام صفحه در این دستگاه در دسترس نیست.')};
+
+$('font').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const name='user'+Date.now(),face=new FontFace(name,await f.arrayBuffer());await face.load();document.fonts.add(face);custom=name;$('fontName').textContent='فونت فعلی: '+f.name;still()}
+  catch(err){$('fontName').textContent='این فایل فونت باز نشد. یک فایل ttf، otf یا woff انتخاب کنید.'}
+};
+
+(async()=>{
+  const dl=await window.claude?.use?.('downloads');if(!dl)return;
+  const offer=async(filename,data)=>{try{await dl.save({filename,data});$('out').textContent='ذخیره شد.'}catch(e){$('out').textContent=e.code==='declined'?'ذخیره لغو شد.':'ذخیره انجام نشد. دوباره امتحان کنید.'}};
+  $('png').hidden=false;$('png').onclick=()=>{cancelAnimationFrame(raf);raf=0;draw(total());cv.toBlob(b=>offer('attendance.png',b))};
+  if(!window.MediaRecorder||!cv.captureStream)return;
+  const type=['video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!type)return;
+  const v=$('video');let blob=null;v.hidden=false;v.textContent='ساخت ویدیو';
+  const stale=()=>{blob=null;v.textContent='ساخت ویدیو'};
+  document.querySelector('main').addEventListener('input',stale);$('list').addEventListener('click',stale);
+  ['add','rest','reset','clear','draw1'].forEach(i=>$(i).addEventListener('click',stale));
+  v.onclick=()=>{
+    if(blob){offer('attendance.'+(type.includes('mp4')?'mp4':'webm'),blob);return}
+    v.disabled=$('play').disabled=true;$('out').textContent='در حال ضبط… حدود ۱۰ ثانیه صبر کنید.';
+    draw(0);const stream=cv.captureStream(30);let dest=null;
+    if($('sound').checked){ac=ac||new AudioContext();ac.resume();dest=ac.createMediaStreamDestination();stream.addTrack(dest.stream.getAudioTracks()[0])}
+    const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:6e6}),parts=[];
+    rec.ondataavailable=e=>parts.push(e.data);
+    rec.onstop=()=>{blob=new Blob(parts,{type});v.disabled=$('play').disabled=false;v.textContent='ذخیره ویدیو';$('out').textContent='ویدیو آماده است.'};
+    rec.start();play(()=>setTimeout(()=>rec.stop(),1500));
+    if(dest&&master)master.connect(dest);
+  };
+})();
+
+render();draw(total());setInterval(still,60000);
+(document.fonts?Promise.all(['100px Lalezar','700 34px Vazirmatn'].map(f=>document.fonts.load(f,'کلاس'))):Promise.resolve()).then(still).catch(()=>{});
+</script>
+</body></html>
